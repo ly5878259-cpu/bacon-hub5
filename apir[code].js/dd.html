@@ -1,0 +1,26 @@
+export default async function handler(req, res) {
+  const { code } = req.query;
+
+  res.setHeader("Content-Type", "text/html");
+  res.send(`
+  <html>
+    <body style="background:#111;color:white;text-align:center;margin-top:100px;font-family:sans-serif;">
+      <h1>🥓 Bacon Hub</h1>
+      <h2>Please wait <span id="t">10</span> seconds...</h2>
+
+      <script>
+        let s = 10;
+        let i = setInterval(()=>{
+          document.getElementById('t').innerText = s;
+          if(s-- <= 0){
+            fetch('/api/go?code=${code}')
+              .then(r=>r.json())
+              .then(d=> window.location.href = d.result);
+            clearInterval(i);
+          }
+        },1000);
+      </script>
+    </body>
+  </html>
+  `);
+}
